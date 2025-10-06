@@ -1,0 +1,82 @@
+Uncaught Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+    at @radix-ui_react-select.js?v=e8eb12d8:1941:13
+    at renderWithHooks (chunk-FJ2A54M7.js?v=e8eb12d8:11548:26)
+    at updateForwardRef (chunk-FJ2A54M7.js?v=e8eb12d8:14325:28)
+    at beginWork (chunk-FJ2A54M7.js?v=e8eb12d8:15946:22)
+    at HTMLUnknownElement.callCallback2 (chunk-FJ2A54M7.js?v=e8eb12d8:3674:22)
+    at Object.invokeGuardedCallbackDev (chunk-FJ2A54M7.js?v=e8eb12d8:3699:24)
+    at invokeGuardedCallback (chunk-FJ2A54M7.js?v=e8eb12d8:3733:39)
+    at beginWork$1 (chunk-FJ2A54M7.js?v=e8eb12d8:19765:15)
+    at performUnitOfWork (chunk-FJ2A54M7.js?v=e8eb12d8:19198:20)
+    at workLoopSync (chunk-FJ2A54M7.js?v=e8eb12d8:19137:13)Understand this error
+2chunk-FJ2A54M7.js?v=e8eb12d8:14032 The above error occurred in the <SelectItem> component:
+
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/@radix-ui_react-select.js?v=e8eb12d8:1914:7
+    at _c8 (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/src/components/ui/select.tsx:234:60)
+    at div
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-CII2QCO4.js?v=e8eb12d8:43:13
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-K27R4B7K.js?v=e8eb12d8:79:13
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-K27R4B7K.js?v=e8eb12d8:56:13
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-Q2LNJYHA.js?v=e8eb12d8:41:15
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/@radix-ui_react-select.js?v=e8eb12d8:1825:13
+    at div
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-K27R4B7K.js?v=e8eb12d8:79:13
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-K27R4B7K.js?v=e8eb12d8:56:13
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-Q2LNJYHA.js?v=e8eb12d8:41:15
+    at Provider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-O2CNVHOO.js?v=e8eb12d8:22:15)
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/@radix-ui_react-select.js?v=e8eb12d8:1368:58
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-K27R4B7K.js?v=e8eb12d8:79:13
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-K27R4B7K.js?v=e8eb12d8:56:13
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-CII2QCO4.js?v=e8eb12d8:43:13
+    at https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-RYUCMBTT.js?v=e8eb12d8:262:22
+    at SelectPortal
+    at _c4 (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/src/components/ui/select.tsx:141:63)
+    at Provider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-O2CNVHOO.js?v=e8eb12d8:22:15)
+    at Provider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-O2CNVHOO.js?v=e8eb12d8:22:15)
+    at CollectionProvider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-Q2LNJYHA.js?v=e8eb12d8:31:13)
+    at Provider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-O2CNVHOO.js?v=e8eb12d8:22:15)
+    at Provider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-O2CNVHOO.js?v=e8eb12d8:22:15)
+    at Popper (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-U5UXKU7R.js?v=e8eb12d8:1957:11)
+    at Select (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/@radix-ui_react-select.js?v=e8eb12d8:1154:5)
+    at div
+    at div
+    at div
+    at div
+    at YearlyBookManager (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/src/components/YearlyBookManager.tsx:35:31)
+    at div
+    at div
+    at MotionComponent (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/framer-motion.js?v=e8eb12d8:945:40)
+    at div
+    at div
+    at PrincipalDashboard (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/src/pages/PrincipalDashboard.tsx:48:49)
+    at div
+    at MotionComponent (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/framer-motion.js?v=e8eb12d8:945:40)
+    at RenderedRoute (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/react-router-dom.js?v=e8eb12d8:4088:5)
+    at Routes (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/react-router-dom.js?v=e8eb12d8:4558:5)
+    at PresenceChild (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/framer-motion.js?v=e8eb12d8:121:24)
+    at AnimatePresence (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/framer-motion.js?v=e8eb12d8:210:26)
+    at AnimatedRoutes (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/src/App.tsx:88:22)
+    at Router (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/react-router-dom.js?v=e8eb12d8:4501:15)
+    at BrowserRouter (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/react-router-dom.js?v=e8eb12d8:5247:5)
+    at Provider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/chunk-O2CNVHOO.js?v=e8eb12d8:22:15)
+    at TooltipProvider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/@radix-ui_react-tooltip.js?v=e8eb12d8:58:5)
+    at O (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/next-themes.js?v=e8eb12d8:23:25)
+    at z (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/next-themes.js?v=e8eb12d8:21:18)
+    at ThemeProvider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/src/components/ThemeProvider.tsx:23:33)
+    at QueryClientProvider (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/node_modules/.vite/deps/@tanstack_react-query.js?v=e8eb12d8:2934:3)
+    at App (https://ac7757eb-a927-4b9c-8833-95dd8ed75db1-00-2sz8tcptn0jvd.spock.replit.dev:5000/src/App.tsx:2990:5)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+logCapturedError @ chunk-FJ2A54M7.js?v=e8eb12d8:14032Understand this error
+chunk-FJ2A54M7.js?v=e8eb12d8:9129 Uncaught Error: A <Select.Item /> must have a value prop that is not an empty string. This is because the Select value can be set to an empty string to clear the selection and show the placeholder.
+    at @radix-ui_react-select.js?v=e8eb12d8:1941:13
+    at renderWithHooks (chunk-FJ2A54M7.js?v=e8eb12d8:11548:26)
+    at updateForwardRef (chunk-FJ2A54M7.js?v=e8eb12d8:14325:28)
+    at beginWork (chunk-FJ2A54M7.js?v=e8eb12d8:15946:22)
+    at beginWork$1 (chunk-FJ2A54M7.js?v=e8eb12d8:19753:22)
+    at performUnitOfWork (chunk-FJ2A54M7.js?v=e8eb12d8:19198:20)
+    at workLoopSync (chunk-FJ2A54M7.js?v=e8eb12d8:19137:13)
+    at renderRootSync (chunk-FJ2A54M7.js?v=e8eb12d8:19116:15)
+    at recoverFromConcurrentError (chunk-FJ2A54M7.js?v=e8eb12d8:18736:28)
+    at performSyncWorkOnRoot (chunk-FJ2A54M7.js?v=e8eb12d8:18879:28)Understand this error
