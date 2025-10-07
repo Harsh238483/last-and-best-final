@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "./ui/button-variants";
 import { getSupabaseData } from "@/lib/supabaseHelpers";
 import { ThemeToggle } from "./ThemeToggle";
-import schoolLogo from "@/assets/school-logo.png";
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -56,7 +55,7 @@ const Navigation = () => {
   const [brandingData, setBrandingData] = useState({
     schoolName: "Royal Academy",
     tagline: "Excellence in Education",
-    logoUrl: schoolLogo
+    logoUrl: ""
   });
 
   // Load branding data from Supabase
@@ -64,12 +63,12 @@ const Navigation = () => {
     getSupabaseData('royal-academy-branding', {
       schoolName: "Royal Academy",
       tagline: "Excellence in Education",
-      logoUrl: schoolLogo
+      logoUrl: ""
     }).then(data => {
       setBrandingData({
         schoolName: data.schoolName || "Royal Academy",
         tagline: data.tagline || "Excellence in Education",
-        logoUrl: data.logoUrl || schoolLogo
+        logoUrl: data.logoUrl || ""
       });
     });
   }, []);
@@ -205,11 +204,17 @@ const Navigation = () => {
               whileTap={{ scale: 0.98 }}
             >
               <div className="relative">
-                <img
-                  src={brandingData.logoUrl}
-                  alt={brandingData.schoolName}
-                  className="h-8 w-8 sm:h-12 sm:w-12 animate-glow group-hover:scale-110 transition-transform duration-300"
-                />
+                {brandingData.logoUrl ? (
+                  <img
+                    src={brandingData.logoUrl}
+                    alt={brandingData.schoolName}
+                    className="h-8 w-8 sm:h-12 sm:w-12 animate-glow group-hover:scale-110 transition-transform duration-300"
+                  />
+                ) : (
+                  <div className="h-8 w-8 sm:h-12 sm:w-12 rounded-full bg-gradient-to-r from-gold to-yellow-500 flex items-center justify-center animate-glow group-hover:scale-110 transition-transform duration-300">
+                    <GraduationCap className="h-4 w-4 sm:h-6 sm:w-6 text-black" />
+                  </div>
+                )}
               </div>
               <div className="flex flex-col">
                 <span className="text-lg sm:text-xl font-heading font-bold text-gradient-gold">

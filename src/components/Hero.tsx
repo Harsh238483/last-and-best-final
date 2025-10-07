@@ -64,7 +64,7 @@ const Hero = () => {
   const [brandingData, setBrandingData] = useState({
     schoolName: "Royal Academy",
     tagline: "Excellence in Education",
-    logoUrl: schoolLogo
+    logoUrl: ""
   });
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -105,12 +105,12 @@ const Hero = () => {
     getSupabaseData('royal-academy-branding', {
       schoolName: "Royal Academy",
       tagline: "Excellence in Education",
-      logoUrl: schoolLogo
+      logoUrl: ""
     }).then(data => {
       setBrandingData({
         schoolName: data.schoolName || "Royal Academy",
         tagline: data.tagline || "Excellence in Education",
-        logoUrl: data.logoUrl || schoolLogo
+        logoUrl: data.logoUrl || ""
       });
     });
   }, []);
@@ -137,7 +137,7 @@ const Hero = () => {
 
   const currentBannerImage = homepageData.bannerImages.length > 0 
     ? homepageData.bannerImages[currentImageIndex] 
-    : heroImage;
+    : brandingData.logoUrl || heroImage;
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
