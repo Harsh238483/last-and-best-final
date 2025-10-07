@@ -27,7 +27,7 @@ import {
   deleteYearlyBook,
   YearlyBook 
 } from "@/lib/booksHelper";
-import { subscribeToSupabaseChanges } from "@/lib/supabaseHelpers";
+import { subscribeToSupabaseChanges, getSupabaseData, setSupabaseData } from "@/lib/supabaseHelpers";
 import { toast } from "sonner";
 
 const YearlyBookManager = () => {
@@ -38,27 +38,37 @@ const YearlyBookManager = () => {
   const [showPreview, setShowPreview] = useState(false);
   const [message, setMessage] = useState("");
   const [filterClass, setFilterClass] = useState<string>("all");
-  const [filterYear, setFilterYear] = useState<string>("all");
+  const [filterYear, setFilterYear] = useState("all");
   const [isLoading, setIsLoading] = useState(true);
   const [isAddingYear, setIsAddingYear] = useState(false);
   const [newYearInput, setNewYearInput] = useState("");
   const [coverPhotoFile, setCoverPhotoFile] = useState<File | null>(null);
   const [coverPhotoPreview, setCoverPhotoPreview] = useState<string>("");
+  const [availableYears, setAvailableYears] = useState<string[]>([]);
 
   useEffect(() => {
     loadBooksData();
+    loadAvailableYears();
 
-    // Subscribe to realtime changes
-    const unsubscribe = subscribeToSupabaseChanges<YearlyBook[]>(
+    const unsubscribeBooks = subscribeToSupabaseChanges<YearlyBook[]>(
       'royal-academy-yearly-books',
-      (newData) => {
-        console.log('[YearlyBookManager] Received realtime update');
-        setBooks(newData);
+      (newBooks) => {
+        console.log('[YearlyBookManager] Received realtime update for books');
+        setBooks(newBooks);
+      }
+    );
+
+    const unsubscribeYears = subscribeToSupabaseChanges<string[]>(
+      'royal-academy-available-years',
+      (newYears) => {
+        console.log('[YearlyBookManager] Received realtime update for years');
+        setAvailableYears(newYears);
       }
     );
 
     return () => {
-      unsubscribe();
+      unsubscribeBooks();
+      unsubscribeYears();
     };
   }, []);
 
@@ -72,6 +82,15 @@ const YearlyBookManager = () => {
       toast.error("Failed to load books");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const loadAvailableYears = async () => {
+    try {
+      const years = await getSupabaseData<string[]>('royal-academy-available-years', []);
+      setAvailableYears(years);
+    } catch (error) {
+      console.error('[YearlyBookManager] Error loading years:', error);
     }
   };
 
@@ -96,18 +115,25 @@ const YearlyBookManager = () => {
     setIsAddingYear(true);
   };
 
-  const handleSaveYear = () => {
-    if (!validateAcademicYear(newYearInput)) {
+  const handleCreateYear = async () => {
+    const yearPattern = /^\d{4}-\d{4}$/;
+    if (!yearPattern.test(newYearInput.trim())) {
       toast.error("Year must be in academic year format (e.g., 2024-2025)");
       return;
     }
-    
-    if (uniqueYears.includes(newYearInput)) {
-      toast.error("This academic year already exists");
-      return;
+
+    const trimmedYear = newYearInput.trim();
+
+    // Add year to available years list
+    if (!availableYears.includes(trimmedYear)) {
+      const updatedYears = [...availableYears, trimmedYear].sort();
+      setAvailableYears(updatedYears);
+      await setSupabaseData('royal-academy-available-years', updatedYears);
+      toast.success(`Academic year ${trimmedYear} created!`);
+    } else {
+      toast.warn(`Academic year ${trimmedYear} already exists.`);
     }
 
-    toast.success(`Academic year ${newYearInput} can now be used when adding books`);
     setIsAddingYear(false);
     setNewYearInput("");
   };
@@ -119,14 +145,14 @@ const YearlyBookManager = () => {
         toast.error("Please upload an image file");
         return;
       }
-      
+
       if (file.size > 5 * 1024 * 1024) {
         toast.error("Image size should be less than 5MB");
         return;
       }
 
       setCoverPhotoFile(file);
-      
+
       const reader = new FileReader();
       reader.onloadend = () => {
         setCoverPhotoPreview(reader.result as string);
@@ -156,7 +182,7 @@ const YearlyBookManager = () => {
   const validateAcademicYear = (year: string): boolean => {
     const academicYearRegex = /^\d{4}-\d{4}$/;
     if (!academicYearRegex.test(year)) return false;
-    
+
     const [startYear, endYear] = year.split('-').map(Number);
     return endYear === startYear + 1;
   };
@@ -225,7 +251,7 @@ const YearlyBookManager = () => {
           toast.error("Failed to update book");
         }
       }
-      
+
       setIsEditing(false);
       setEditingBook(null);
       setIsAddingNew(false);
@@ -347,7 +373,7 @@ const YearlyBookManager = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Years</SelectItem>
-                {uniqueYears.map(year => (
+                {availableYears.map(year => (
                   <SelectItem key={year} value={year}>{year}</SelectItem>
                 ))}
               </SelectContent>
@@ -398,7 +424,7 @@ const YearlyBookManager = () => {
                 <Button variant="outline" onClick={() => setIsAddingYear(false)}>
                   Cancel
                 </Button>
-                <Button onClick={handleSaveYear} className="bg-gradient-to-r from-royal to-gold text-white">
+                <Button onClick={handleCreateYear} className="bg-gradient-to-r from-royal to-gold text-white">
                   <CalendarPlus className="h-4 w-4 mr-2" />
                   Create Year
                 </Button>
@@ -576,7 +602,7 @@ const YearlyBookManager = () => {
                   {className} ({classBooks.length} {classBooks.length === 1 ? 'book' : 'books'})
                 </h3>
               </div>
-              
+
               <div className="p-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   {classBooks.map((book) => (
@@ -619,9 +645,9 @@ const YearlyBookManager = () => {
                           </Button>
                         </div>
                       </div>
-                      
+
                       <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{book.description}</p>
-                      
+
                       <div className="flex items-center justify-between text-xs">
                         <div className="flex items-center space-x-1 text-muted-foreground">
                           <Calendar className="h-3 w-3" />
