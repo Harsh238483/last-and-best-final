@@ -55,7 +55,7 @@ const Navigation = () => {
   const [brandingData, setBrandingData] = useState({
     schoolName: "Royal Academy",
     tagline: "Excellence in Education",
-    logoUrl: ""
+    logoUrl: "/placeholder.svg"
   });
 
   // Load branding data from Supabase
@@ -63,12 +63,12 @@ const Navigation = () => {
     getSupabaseData('royal-academy-branding', {
       schoolName: "Royal Academy",
       tagline: "Excellence in Education",
-      logoUrl: ""
+      logoUrl: "/placeholder.svg"
     }).then(data => {
       setBrandingData({
         schoolName: data.schoolName || "Royal Academy",
         tagline: data.tagline || "Excellence in Education",
-        logoUrl: data.logoUrl || ""
+        logoUrl: data.logoUrl || "/placeholder.svg"
       });
     });
   }, []);

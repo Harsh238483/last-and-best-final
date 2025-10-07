@@ -2,8 +2,6 @@ import { useState, useEffect } from "react";
 import { ArrowRight, Award, BookOpen, Users } from "lucide-react";
 import { Button } from "./ui/button-variants";
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-school.jpg";
-import schoolLogo from "@/assets/school-logo.png";
 import { getSupabaseData } from "@/lib/supabaseHelpers";
 
 interface HomepageData {
@@ -137,7 +135,7 @@ const Hero = () => {
 
   const currentBannerImage = homepageData.bannerImages.length > 0 
     ? homepageData.bannerImages[currentImageIndex] 
-    : brandingData.logoUrl || heroImage;
+    : brandingData.logoUrl || '/placeholder.svg';
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">

@@ -17,7 +17,6 @@ import {
   Plus,
   Minus
 } from "lucide-react";
-import schoolLogo from "@/assets/school-logo.png";
 import { getSupabaseData } from "@/lib/supabaseHelpers";
 
 const Footer = () => {
@@ -36,7 +35,7 @@ const Footer = () => {
   const [brandingData, setBrandingData] = useState({
     schoolName: "Royal Academy",
     tagline: "Excellence in Education",
-    logoUrl: schoolLogo
+    logoUrl: "/placeholder.svg"
   });
 
   // Load branding data from Supabase
@@ -44,12 +43,12 @@ const Footer = () => {
     getSupabaseData('royal-academy-branding', {
       schoolName: "Royal Academy",
       tagline: "Excellence in Education",
-      logoUrl: schoolLogo
+      logoUrl: "/placeholder.svg"
     }).then(data => {
       setBrandingData({
         schoolName: data.schoolName || "Royal Academy",
         tagline: data.tagline || "Excellence in Education",
-        logoUrl: data.logoUrl || schoolLogo
+        logoUrl: data.logoUrl || "/placeholder.svg"
       });
     });
   }, []);
